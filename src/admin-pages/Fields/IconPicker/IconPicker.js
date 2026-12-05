@@ -2,6 +2,7 @@ import React from 'react';
 import './IconPicker.scss';
 import FieldHeader from '../../Components/Shared/FieldHeader/FieldHeader';
 import { ContainerIcon } from '../../Utils/icons';
+import sanitizeSvg from '../../../block/utils/sanitizeSvg';
 
 const IconPicker = ( {
 	icons = [],
@@ -33,7 +34,7 @@ const IconPicker = ( {
 							}` }
 							onClick={ () => handleSelect( icon ) }
 							type="button"
-							dangerouslySetInnerHTML={ { __html: icon } }
+							dangerouslySetInnerHTML={ { __html: sanitizeSvg( icon ) } }
 						></button>
 					);
 				} ) }

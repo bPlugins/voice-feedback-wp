@@ -9,8 +9,6 @@ import ToggleControl from '../../../../Fields/ToggleControl/ToggleControl';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const Styles = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback, recordingTabs } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Floating Button',
@@ -20,17 +18,11 @@ const Styles = ( { globalData, onDataUpdate } ) => {
 			label: 'Pop-Up Content',
 			value: 'pupupContent',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Record Buttons',
 			value: 'buttons',
 		},
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>
@@ -83,7 +75,6 @@ const Styles = ( { globalData, onDataUpdate } ) => {
 						max={ 200 }
 					/>
 				) }
- 
 
 				<RangeControl
 					title="Border Radius"
@@ -133,99 +124,6 @@ const Styles = ( { globalData, onDataUpdate } ) => {
 					}
 				/> 
 			</div>
-
-			{ voiceFeedback.isScreenRecord && (
-				<div data-section="recordingTabs">
-					<Color
-						title="Background Color"
-						isHeader={ true }
-						value={ _get(
-							globalData,
-							'recordingTabs.bgColor'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate( 'recordingTabs.bgColor', val )
-						}
-					/> 
-
-					{ recordingTabs.buttons.isDisplayIcon &&
-						! recordingTabs.buttons.isDisplayText && (
-							<RangeControl
-								title="Tab Icon Size"
-								value={ _get(
-									globalData,
-									'recordingTabs.buttons.iconSize'
-								) }
-								onChange={ ( val ) =>
-									onDataUpdate(
-										'recordingTabs.buttons.iconSize',
-										val
-									)
-								}
-								subTitle="Icon size of Tab Icon in PX"
-							/>
-						) }
-
-					<RangeControl
-						title="Tab Buttons Border Radius"
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.borderRadius'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.borderRadius',
-								val
-							)
-						}
-						subTitle="Border radius of the buttons in PX"
-					/>
-
-					<BoxControl
-						title="Tab Buttons Padding"
-						name="Padding"
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.padding'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.padding',
-								val
-							)
-						}
-					/>
-
-					<Colors
-						title="Active Recording Tab Colors"
-						value={ _get(
-							globalData,
-							'recordingTabs.activeRecordingTab'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.activeRecordingTab',
-								val
-							)
-						}
-					/>
-
-					<RangeControl
-						title="Tab Buttons Border Radius"
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.borderRadius'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.borderRadius',
-								val
-							)
-						}
-						subTitle="Border radius of the buttons in PX"
-					/>
-				</div>
-			) }
 
 			<div data-section="buttons"> 
 				<BoxControl

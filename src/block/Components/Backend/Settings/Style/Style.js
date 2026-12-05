@@ -1,4 +1,3 @@
-import React from 'react';
 import { __ } from '@wordpress/i18n';
 import {
 	PanelBody,
@@ -8,12 +7,12 @@ import {
 	TabPanel,
 	PanelRow,
 } from '@wordpress/components';
-import {
-	ColorControl,
-	Typography,
-	Label,
-	Device,
-} from '../../../../../../../bpl-tools/Components';
+// Import each control directly (not the Components barrel) so unused controls,
+// like the code editor and its remote snippet strings, are not bundled.
+import { ColorControl } from '../../../../../../../bpl-tools/Components/ColorControl/ColorControl';
+import Typography from '../../../../../../../bpl-tools/Components/Typography/Typography';
+import Label from '../../../../../../../bpl-tools/Components/Label/Label';
+import Device from '../../../../../../../bpl-tools/Components/Device/Device';
 import {
 	tabController,
 	updateData,
@@ -24,10 +23,10 @@ import {
 	pxUnit,
 	remUnit,
 } from '../../../../../../../bpl-tools/utils/options';
-import { SpaceControl } from '../../../../../../../bpl-tools/Components/Deprecated';
+import SpaceControl from '../../../../../../../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl';
 
 const Style = ( { attributes, setAttributes, device } ) => {
-	const { container, buttons, recordingTabs, voiceFeedback } = attributes;
+	const { container, buttons } = attributes;
 	const { border, bgColor, width, borderRadius } = container;
 	const { normal, hover, typo, padding } = buttons;
 

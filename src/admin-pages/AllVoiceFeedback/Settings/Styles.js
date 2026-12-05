@@ -12,8 +12,6 @@ import Alignment from '../../Fields/Alignment/Alignment';
 
 const Styles = ( { formData, onFormDataUpdate } ) => {
 	const [ activeSettings, setActiveSettings ] = useState();
-	const { settings } = formData;
-	const { voiceFeedback, recordingTabs } = settings;
 
 	const setSettings = ( setting ) => {
 		setActiveSettings( setting );

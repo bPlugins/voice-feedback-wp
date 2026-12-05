@@ -6,8 +6,6 @@ import SelectField from '../../../../Fields/SelectControl/SelectControl';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const General = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Settings',
@@ -17,23 +15,11 @@ const General = ( { globalData, onDataUpdate } ) => {
 			label: 'Drawer Opener',
 			value: 'drawerOpener',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Audio Recording Settings',
 			value: 'audioSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Screen Recording Settings',
-					value: 'screenSettings',
-			  }
-			: null,
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>
@@ -245,42 +231,6 @@ const General = ( { globalData, onDataUpdate } ) => {
 					help="Space from bottom of the page in %"
 				/>
 			</div>
-
-			{ voiceFeedback.isScreenRecord && (
-				<div data-section="recordingTabs">
-					<ToggleControl
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.isDisplayIcon'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.isDisplayIcon',
-								val
-							)
-						}
-						title="Show/Hide Button Icon"
-						offText="Turn on to show icon"
-						onText="Turn off to show icon"
-					/>
-
-					<ToggleControl
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.isDisplayText'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.isDisplayText',
-								val
-							)
-						}
-						title="Show/Hide Button Text"
-						offText="Turn on to show text"
-						onText="Turn off to show text"
-					/>
-				</div>
-			) }
 
 			<div data-section="audioSettings" style={{marginBottom: "350px"}}>  
 				<Text

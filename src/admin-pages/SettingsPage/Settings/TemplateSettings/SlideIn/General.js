@@ -2,23 +2,10 @@ import React from 'react';
 import RangeControl from '../../../../Fields/RangeControl/RangeControl';
 import _get from 'lodash/get';
 import Text from '../../../../Fields/Text/Text';
-import ToggleControl from '../../../../Fields/ToggleControl/ToggleControl';
 import SelectField from '../../../../Fields/SelectControl/SelectControl';
-import {
-	video1,
-	video2,
-	video3,
-	video4,
-	voice1,
-	voice2,
-	voice3,
-	voice4,
-} from '../../../../Utils/icons'; 
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const General = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Settings',
@@ -28,23 +15,11 @@ const General = ( { globalData, onDataUpdate } ) => {
 			label: 'SlideIn/Drawer Settings',
 			value: 'slideInContent',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Audio Recording Settings',
 			value: 'audioSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Screen Recording Settings',
-					value: 'screenSettings',
-			  }
-			: null,
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>

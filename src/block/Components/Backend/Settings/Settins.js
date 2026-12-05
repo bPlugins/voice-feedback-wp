@@ -17,20 +17,6 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 	return (
 		<>
 			<InspectorControls>
-				{ false && (
-					<div style={ { padding: '15px' } }>
-						Stuck with a plugin? Get it customized fast—
-						<a
-							target="_blank"
-							rel="noreferrer"
-							href="https://bplugins.com/services"
-						>
-							{ ' ' }
-							book now!
-						</a>
-					</div>
-				) }
-
 				<TabPanel
 					className="bPlTabPanel"
 					activeClass="activeTab"
@@ -67,7 +53,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 							<span className="bplvf-premium-badge">PRO</span>
 						</div>
 					}
-					initialOpen={ true }
+					initialOpen={ false }
 				>
 					<div className="bplvf-premium-panel-content">
 						<p className="bplvf-premium-desc">
@@ -76,19 +62,7 @@ const Settings = ( { attributes, setAttributes, device } ) => {
 
 						<ul className="bplvf-premium-features-list">
 							<li>
-								<strong>Email Notifications:</strong> Instant admin alerts and customizable templates.
-							</li>
-							<li>
 								<strong>Screen Recording:</strong> Capture user screen activity with voice feedback.
-							</li>
-							<li>
-								<strong>Custom Icon Branding:</strong> Choose premium layouts & custom icon picker.
-							</li>
-							<li>
-								<strong>Global Drawer Position:</strong> Easily position the drawer on Left or Right.
-							</li>
-							<li>
-								<strong>Typography & Styling:</strong> Complete control over fonts, colors, and margins.
 							</li>
 						</ul>
 

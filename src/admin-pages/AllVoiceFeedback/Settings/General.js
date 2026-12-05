@@ -1,27 +1,13 @@
 import React, { useState } from 'react';
 
 import _get from 'lodash/get';
-import ToggleControl from '../../Fields/ToggleControl/ToggleControl';
-import {
-	video1,
-	video2,
-	video3,
-	video4,
-	voice1,
-	voice2,
-	voice3,
-	voice4,
-} from '../../Utils/icons';
 import Text from '../../Fields/Text/Text';
-import IconPicker from '../../Fields/IconPicker/IconPicker';
 
 const VoiceFeedbackSettings = ( {
 	formData,
 	onFormDataUpdate,  
 } ) => {
 	const [ activeSettings, setActiveSettings ] = useState( 'settings' );
-	const { settings } = formData;
-	const { voiceFeedback } = settings;
 
 	const setSettings = ( setting ) => {
 		setActiveSettings( setting );
@@ -32,23 +18,11 @@ const VoiceFeedbackSettings = ( {
 			label: 'Settings',
 			value: 'settings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Audio Recording Settings',
 			value: 'audioSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Screen Recording Settings',
-					value: 'screenSettings',
-			  }
-			: null,
-	].filter( Boolean );
+	];
 
 	return (
 		<>

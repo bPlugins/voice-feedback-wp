@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import BodyOfVoice from '../../BodyOfVoice';
+import sanitizeSvg from '../../../../utils/sanitizeSvg';
 
 const StickyFeedback = ( props ) => {
 	const [ showFeedback, setShowFeedback ] = useState( false );
@@ -20,7 +21,7 @@ const StickyFeedback = ( props ) => {
 				aria-label="Toggle feedback"
 			>
 				{ contentType === 'icon' ? (
-					<span dangerouslySetInnerHTML={ { __html: icon } }></span>
+					<span dangerouslySetInnerHTML={ { __html: sanitizeSvg( icon ) } }></span>
 				) : (
 					<span>{ text }</span>
 				) }

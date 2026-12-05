@@ -10,9 +10,24 @@ import {
 } from '../../../../../bpl-tools/utils/data';
 import { hexToRgb } from '../../../admin-pages/Utils/functions';
 
+/**
+ * Google Fonts are loaded only when the site owner has picked a specific font
+ * family in the typography settings. The plugin's default ("default") never
+ * contacts Google.
+ *
+ * @param {Object} typo Typography settings.
+ * @return {string} CSS @import rule or an empty string.
+ */
+const googleFontImport = ( typo ) => {
+	const family = String( typo?.fontFamily || '' ).trim().toLowerCase();
+	if ( ! family || 'default' === family ) {
+		return '';
+	}
+	return getTypoCSS( '', typo )?.googleFontLink || '';
+};
+
 const Styles = ( { attributes, id } ) => {
-	const { container, buttons, drawer, recordingTabs, globalFeedback } =
-		attributes;
+	const { container, buttons, drawer, globalFeedback } = attributes;
 	// const { bgColor, border, borderRadius, width } = container;
 	const { stickyFeedback = {}, sharedData = {} } = globalFeedback;
 	const { position, offset, buttonContent } = stickyFeedback;
@@ -34,8 +49,6 @@ const Styles = ( { attributes, id } ) => {
 	// Non-Drawer Selectors
 	const nonDrawerContainer = `${ blockWrapper } .body-voice-feedback`;
 
-	// Recording Tabs Selector
-	const recordingTabsSelector = `${ blockWrapper } .recording-mode-toggle`;
 	const feedbackBtnsWrapperSelector = `${ blockWrapper } .feedback-buttons`;
 
 	// Sticky Feedback Selectors
@@ -56,17 +69,15 @@ const Styles = ( { attributes, id } ) => {
 			dangerouslySetInnerHTML={ {
 				__html: `
 
-                ${ getTypoCSS( '', typo )?.googleFontLink }
+                ${ googleFontImport( typo ) }
                 ${
-					getTypoCSS( '', drawer?.drawerHeadlineTypo )?.googleFontLink
+					googleFontImport( drawer?.drawerHeadlineTypo )
 				}
                 ${
-					getTypoCSS( '', sharedData.contentTitleTypo )
-						?.googleFontLink
+					googleFontImport( sharedData.contentTitleTypo )
 				}
                 ${
-					getTypoCSS( '', sharedData.contentSubTitleTypo )
-						?.googleFontLink
+					googleFontImport( sharedData.contentSubTitleTypo )
 				}
                 
                 ${
@@ -102,12 +113,6 @@ const Styles = ( { attributes, id } ) => {
 				}
                 ${
 					getTypoCSS(
-						`${ recordingTabsSelector }>button h3`,
-						recordingTabs?.buttons?.typo
-					).styles
-				}
-                ${
-					getTypoCSS(
 						`${ contentTitleSelector }`,
 						sharedData.contentTitleTypo
 					).styles
@@ -122,11 +127,7 @@ const Styles = ( { attributes, id } ) => {
 
                 ${ drawerToggler } {
                     bottom: ${ drawer?.spaceFromBottom }%;
-                    ${
-						drawer?.drawerPosition === 'left'
-							? 'left: 0; transform: translate(-100px, 50%);'
-							: 'right: 0; transform: translate(100px, 50%);'
-					}
+                    right: 0; transform: translate(100px, 50%);
                 }
                 ${ drawerToggler }.visible {
                     transform: translate(0, 50%);
@@ -134,11 +135,7 @@ const Styles = ( { attributes, id } ) => {
                 ${ drawerContent } {
                     bottom: ${ drawer?.spaceFromBottom }%;
                     border-color: ${ drawer?.colors?.bgColor };
-                    ${
-						drawer?.drawerPosition === 'left'
-							? 'left: 0; transform: translate(-100%, 50%);'
-							: 'right: 0;'
-					}
+                    right: 0;
                 }
                 ${ nonDrawerContainer } {
                     width: ${ container?.width?.desktop };
@@ -170,32 +167,6 @@ const Styles = ( { attributes, id } ) => {
                 }
                 ${ drawerCloseIcon } svg {
                     ${ isValidCSS( 'color', drawer?.colors?.color ) }
-                }
-
-                ${ recordingTabsSelector } {
-                    background-color: ${ recordingTabs?.bgColor };
-                    border-radius: ${ recordingTabs?.buttons?.borderRadius }px;
-                }
-
-                ${ recordingTabsSelector }>button.active {
-                    ${ isValidCSS(
-						'background-color',
-						recordingTabs?.activeRecordingTab?.bgColor
-					) }
-                    padding: ${ getBoxCSS( recordingTabs?.buttons?.padding ) };
-                    border-radius: ${ recordingTabs?.buttons?.borderRadius }px;
-                }
-                
-                ${ recordingTabsSelector }>button.active h3, ${ recordingTabsSelector }>button.active svg {
-                    ${ isValidCSS(
-						'color',
-						recordingTabs?.activeRecordingTab?.color
-					) }
-                }
-
-                ${ recordingTabsSelector }>button svg {
-                    height: ${ recordingTabs.buttons.iconSize }px;
-                    width: ${ recordingTabs.buttons.iconSize }px;
                 }
 
                 ${ feedbackBtnsWrapperSelector }>button, ${ blockWrapper } .bplvf-email-gate .submit-btn {

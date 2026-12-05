@@ -1,27 +1,13 @@
 import React from 'react';
 import RangeControl from '../../../../Fields/RangeControl/RangeControl';
 import _get from 'lodash/get';
-import {
-	video1,
-	video2,
-	video3,
-	video4,
-	voice1,
-	voice2,
-	voice3,
-	voice4,
-} from '../../../../Utils/icons';
 import Text from '../../../../Fields/Text/Text';
 import Alignment from '../../../../Fields/Alignment/Alignment';
-import ToggleControl from '../../../../Fields/ToggleControl/ToggleControl';
 import SelectField from '../../../../Fields/SelectControl/SelectControl';
-import IconPicker from '../../../../Fields/IconPicker/IconPicker';
 import { handleStyleSwitch } from '../../../../Utils/functions';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const General = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Settings',
@@ -31,23 +17,11 @@ const General = ( { globalData, onDataUpdate } ) => {
 			label: 'Notification Banner',
 			value: 'notificationSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Audio Recording Settings',
 			value: 'audioSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Screen Recording Settings',
-					value: 'screenSettings',
-			  }
-			: null,
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>
@@ -168,42 +142,6 @@ const General = ( { globalData, onDataUpdate } ) => {
 						</>
 					) }
 			</div>
-
-			{ voiceFeedback.isScreenRecord && (
-				<div data-section="recordingTabs">
-					<ToggleControl
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.isDisplayIcon'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.isDisplayIcon',
-								val
-							)
-						}
-						title="Show/Hide Button Icon"
-						offText="Turn on to show icon"
-						onText="Turn off to show icon"
-					/>
-
-					<ToggleControl
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.isDisplayText'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.isDisplayText',
-								val
-							)
-						}
-						title="Show/Hide Button Text"
-						offText="Turn on to show text"
-						onText="Turn off to show text"
-					/>
-				</div>
-			) }
 
 			<div data-section="audioSettings" style={{marginBottom: "350px"}}>  
 

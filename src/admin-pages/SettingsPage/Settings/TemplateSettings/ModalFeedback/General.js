@@ -3,22 +3,11 @@ import _get from 'lodash/get';
 import Text from '../../../../Fields/Text/Text';
 import ToggleControl from '../../../../Fields/ToggleControl/ToggleControl';
 import SelectField from '../../../../Fields/SelectControl/SelectControl';
-import {
-	video1,
-	video2,
-	video3,
-	video4,
-	voice1,
-	voice2,
-	voice3,
-	voice4,
-} from '../../../../Utils/icons';
+import { voice1, voice2, voice3, voice4 } from '../../../../Utils/icons';
 import IconPicker from '../../../../Fields/IconPicker/IconPicker';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const General = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Settings',
@@ -28,23 +17,11 @@ const General = ( { globalData, onDataUpdate } ) => {
 			label: 'Modal Settings',
 			value: 'modalSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Audio Recording Settings',
 			value: 'audioSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Screen Recording Settings',
-					value: 'screenSettings',
-			  }
-			: null,
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>
@@ -227,42 +204,6 @@ const General = ( { globalData, onDataUpdate } ) => {
 				</div>
 			</div>
 
-			{ voiceFeedback.isScreenRecord && (
-				<div data-section="recordingTabs">
-					<ToggleControl
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.isDisplayIcon'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.isDisplayIcon',
-								val
-							)
-						}
-						title="Show/Hide Button Icon"
-						offText="Turn on to show icon"
-						onText="Turn off to show icon"
-					/>
-
-					<ToggleControl
-						value={ _get(
-							globalData,
-							'recordingTabs.buttons.isDisplayText'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.buttons.isDisplayText',
-								val
-							)
-						}
-						title="Show/Hide Button Text"
-						offText="Turn on to show text"
-						onText="Turn off to show text"
-					/>
-				</div>
-			) }
-
 			<div data-section="audioSettings">
 				<IconPicker
 					value={ _get(
@@ -276,24 +217,8 @@ const General = ( { globalData, onDataUpdate } ) => {
 						)
 					}
 					icons={ [ voice1, voice2, voice3, voice4 ] }
-					title="Audio Tab Icon"
+					title="Audio Button Icon"
 				/>
-
-				{ voiceFeedback.isScreenRecord && (
-					<Text
-						value={ _get(
-							globalData,
-							'recordingTabs.audioTab.text'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.audioTab.text',
-								val
-							)
-						}
-						title="Audio Tab Text"
-					/>
-				) }
 
 				<Text
 					value={ _get(
@@ -310,51 +235,6 @@ const General = ( { globalData, onDataUpdate } ) => {
 				/>
 			</div>
 
-			{ voiceFeedback.isScreenRecord && (
-				<div data-section="screenSettings">
-					<IconPicker
-						value={ _get(
-							globalData,
-							'recordingTabs.screenTab.icon'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.screenTab.icon',
-								val
-							)
-						}
-						icons={ [ video1, video2, video3, video4 ] }
-						title="Screen Tab Icon"
-					/>
-					<Text
-						value={ _get(
-							globalData,
-							'recordingTabs.screenTab.text'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'recordingTabs.screenTab.text',
-								val
-							)
-						}
-						title="Screen Tab Text"
-					/>
-
-					<Text
-						value={ _get(
-							globalData,
-							'voiceFeedback.startScreenRecordingText'
-						) }
-						onChange={ ( val ) =>
-							onDataUpdate(
-								'voiceFeedback.startScreenRecordingText',
-								val
-							)
-						}
-						title="Start Screen Recording Button Text"
-					/>
-				</div>
-			) }
 		</ScrollToCardLayout>
 	);
 };
