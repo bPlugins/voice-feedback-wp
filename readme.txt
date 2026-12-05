@@ -2,8 +2,8 @@
 Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1, freemius  
 Tags: block, user voice feedback, feedback form, user feedback, audio feedback 
 Requires at least: 6.5+
-Tested up to: 7.0
-Stable tag: 2.2.4
+Tested up to: 7.1
+Stable tag: 2.2.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
