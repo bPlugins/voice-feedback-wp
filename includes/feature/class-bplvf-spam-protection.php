@@ -142,7 +142,7 @@ if (!class_exists('BPLVF_Spam_Protection')) {
 			}
 
 			$response = wp_remote_post(
-				'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+				'https://challenges.cloudflare.com/turnstile/v0/siteverify', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Server-side Turnstile token verification API (documented in readme External Services), not offloaded assets.
 				[
 					'timeout' => 5,
 					'body' => [
