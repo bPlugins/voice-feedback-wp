@@ -1,21 +1,9 @@
-import React from 'react';
-import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
+import { PanelBody, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { updateData } from '../../../../../../../bpl-tools/utils/functions';
-import IconPicker from '../../../../../admin-pages/Fields/IconPicker/IconPicker';
-import {
-	video1,
-	video2,
-	video3,
-	video4,
-	voice1,
-	voice2,
-	voice3,
-	voice4,
-} from '../../../../../admin-pages/Utils/icons';
 
 const General = ( { attributes, setAttributes } ) => {
-	const { voiceFeedback, recordingTabs } = attributes;
+	const { voiceFeedback } = attributes;
 
 	return (
 		<>

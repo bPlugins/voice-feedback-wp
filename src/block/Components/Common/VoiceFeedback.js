@@ -68,12 +68,6 @@ const VoiceRecorder = ( { attributes, id } ) => {
 	const [ hasRecording, setHasRecording ] = useState( false );
 	const [ shouldInitRecording, setShouldInitRecording ] = useState( false );
 	const [ isRecordingUIReady, setIsRecordingUIReady ] = useState( false );
-	const [ recordingMode, setRecordingMode ] = useState( 'audio' );
-
-	// Screen Recording Stuff
-	const [ isPaused, setIsPaused ] = useState( false );
-	const [ elapsedTime, setElapsedTime ] = useState( 0 );
-	const [ timer, setTimer ] = useState( null );
 
 	const { buttons, voiceFeedback } = attributes;
 
@@ -176,11 +170,6 @@ const VoiceRecorder = ( { attributes, id } ) => {
 	const audioBlobRef = useRef( null );
 	const audioURLRef = useRef( null );
 
-	const screenRecorderRef = useRef( null );
-	const screenStreamRef = useRef( null );
-	const videoBlobRef = useRef( null );
-	const videoUrlRef = useRef( null );
-
 	const resetPlaybackWaveform = useCallback( () => {
 		if ( waveSurferPlaybackRef.current ) {
 			waveSurferPlaybackRef.current.destroy();
@@ -197,111 +186,17 @@ const VoiceRecorder = ( { attributes, id } ) => {
 		} );
 	}, [ buttons.normal.bgColor, id ] );
 
-	const startRecording = useCallback(
-		async ( mode = recordingMode ) => {
-			const usingScreen = mode === 'screen';
-			if ( usingScreen ) {
-				try {
-					const screenStream =
-						await navigator.mediaDevices.getDisplayMedia( {
-							video: true,
-							audio: true,
-						} );
-
-					const micStream = await navigator.mediaDevices.getUserMedia(
-						{
-							audio: {
-								echoCancellation: true,
-								noiseSuppression: true,
-								autoGainControl: true,
-							},
-						}
-					);
-
-					const combinedStream = new MediaStream( [
-						...screenStream.getTracks(),
-						...micStream.getTracks(),
-					] );
-
-					screenStreamRef.current = combinedStream;
-
-					const preferredTypes = [
-						'video/webm;codecs=vp9,opus',
-						'video/webm;codecs=vp8,opus',
-						'video/webm',
-					];
-					const chosenType = preferredTypes.find( ( t ) =>
-						MediaRecorder.isTypeSupported?.( t )
-					);
-					const mediaRecorder = new MediaRecorder(
-						combinedStream,
-						chosenType ? { mimeType: chosenType } : undefined
-					);
-
-					screenRecorderRef.current = mediaRecorder;
-					const chunks = [];
-
-					mediaRecorder.ondataavailable = ( e ) => {
-						if ( e.data.size > 0 ) chunks.push( e.data );
-					};
-
-					mediaRecorder.onstop = () => {
-						const type = chosenType || 'video/webm';
-						const blob = new Blob( chunks, { type } );
-						const url = URL.createObjectURL( blob );
-						videoBlobRef.current = blob;
-						videoUrlRef.current = url;
-						setHasRecording( true );
-						setIsRecording( false );
-					};
-
-					mediaRecorder.start();
-					setIsRecording( true );
-					setHasRecording( false );
-				} catch ( err ) {
-					toast.error( "Couldn't start screen recording!" );
-				}
-			} else {
-				audioRef.current.pause();
-				audioRef.current.currentTime = 0;
-				setHasRecording( false );
-				setIsRecordingUIReady( true );
-				setShouldInitRecording( true );
-			}
-		},
-		[ recordingMode ]
-	);
-
-	const stopRecording = useCallback(
-		( mode = recordingMode ) => {
-			const usingScreen = mode === 'screen';
-			if ( usingScreen ) {
-				if ( screenRecorderRef.current?.state === 'recording' ) {
-					screenRecorderRef.current.stop();
-				}
-				if ( screenStreamRef.current ) {
-					screenStreamRef.current
-						.getTracks()
-						.forEach( ( t ) => t.stop() );
-				}
-			} else {
-				if ( recorderRef.current?.isRecording() ) {
-					recorderRef.current.stopRecording();
-				}
-			}
-		},
-		[ recordingMode ]
-	);
-
-	const pauseScreenRecording = useCallback( () => {
-		if ( screenRecorderRef.current?.state === 'recording' ) {
-			screenRecorderRef.current.pause();
-		}
+	const startRecording = useCallback( () => {
+		audioRef.current.pause();
+		audioRef.current.currentTime = 0;
+		setHasRecording( false );
+		setIsRecordingUIReady( true );
+		setShouldInitRecording( true );
 	}, [] );
 
-	const resumeScreenRecording = useCallback( () => {
-		if ( screenRecorderRef.current?.state === 'paused' ) {
-			screenRecorderRef.current.resume();
+	const stopRecording = useCallback( () => {
+		if ( recorderRef.current?.isRecording() ) {
+			recorderRef.current.stopRecording();
 		}
 	}, [] );
 
@@ -318,61 +213,36 @@ const VoiceRecorder = ( { attributes, id } ) => {
 	}, [ isPlaying ] );
 
 	const handleClear = useCallback( () => {
-		if ( recordingMode === 'screen' ) {
-			if ( videoUrlRef.current ) {
-				URL.revokeObjectURL( videoUrlRef.current );
-			}
-			videoBlobRef.current = null;
-			videoUrlRef.current = null;
-			if ( screenStreamRef.current ) {
-				screenStreamRef.current
-					.getTracks()
-					.forEach( ( track ) => track.stop() );
-			}
-		} else {
-			if ( audioURLRef.current ) {
-				URL.revokeObjectURL( audioURLRef.current );
-			}
-			audioBlobRef.current = null;
-			recorderRef.current = null;
-			audioRef.current.src = '';
-			if ( waveSurferRef.current ) {
-				waveSurferRef.current.destroy();
-				waveSurferRef.current = null;
-			}
-			if ( waveSurferPlaybackRef.current ) {
-				waveSurferPlaybackRef.current.destroy();
-				waveSurferPlaybackRef.current = null;
-			}
+		if ( audioURLRef.current ) {
+			URL.revokeObjectURL( audioURLRef.current );
+		}
+		audioBlobRef.current = null;
+		recorderRef.current = null;
+		audioRef.current.src = '';
+		if ( waveSurferRef.current ) {
+			waveSurferRef.current.destroy();
+			waveSurferRef.current = null;
+		}
+		if ( waveSurferPlaybackRef.current ) {
+			waveSurferPlaybackRef.current.destroy();
+			waveSurferPlaybackRef.current = null;
 		}
 
 		setIsPlaying( false );
 		setHasRecording( false );
 		setIsRecordingUIReady( false );
-	}, [ recordingMode ] );
+	}, [] );
 
 	const [ showEmailGate, setShowEmailGate ] = useState( false );
 
 	const handleSend = useCallback(
 		async ( userName = '', userEmail = '' ) => {
-			let blobToSend = null;
-			let fileName = '';
-
-			if ( recordingMode === 'screen' ) {
-				if ( ! videoBlobRef.current ) {
-					alert( 'No video to send' );
-					return;
-				}
-				blobToSend = videoBlobRef.current;
-				fileName = `screen-${ Date.now() }.webm`;
-			} else {
-				if ( ! audioBlobRef.current ) {
-					alert( 'No audio to send' );
-					return;
-				}
-				blobToSend = audioBlobRef.current;
-				fileName = `voice-${ Date.now() }.webm`;
+			if ( ! audioBlobRef.current ) {
+				alert( 'No audio to send' );
+				return;
 			}
+			const blobToSend = audioBlobRef.current;
+			const fileName = `voice-${ Date.now() }.webm`;
 
 			setIsSending( true );
 			const sendButton = document.querySelector( `#${ id } .sendBtn` );
@@ -470,7 +340,7 @@ const VoiceRecorder = ( { attributes, id } ) => {
 				}, 2000 );
 			}
 		},
-		[ recordingMode, handleClear, id, turnstileToken ]
+		[ handleClear, id, turnstileToken ]
 	);
 
 	const handleSendClick = useCallback( () => {
@@ -579,45 +449,6 @@ const VoiceRecorder = ( { attributes, id } ) => {
 		};
 	}, [] );
 
-	// Screen Recording Stuff
-
-	// Timer effect
-	useEffect( () => {
-		if ( isRecording && ! isPaused ) {
-			const interval = setInterval( () => {
-				setElapsedTime( ( prev ) => prev + 1 );
-			}, 1000 );
-			setTimer( interval );
-			return () => clearInterval( interval );
-		}
-		if ( ! isRecording || isPaused ) {
-			if ( timer ) clearInterval( timer );
-		}
-	}, [ isRecording, isPaused ] );
-
-	const formatTime = ( seconds ) => {
-		const mins = Math.floor( seconds / 60 )
-			.toString()
-			.padStart( 2, '0' );
-		const secs = ( seconds % 60 ).toString().padStart( 2, '0' );
-		return `${ mins }:${ secs }`;
-	};
-
-	const pauseRecording = () => {
-		setIsPaused( true );
-		pauseScreenRecording?.();
-	};
-
-	const resumeRecording = () => {
-		setIsPaused( false );
-		resumeScreenRecording?.();
-	};
-
-	const cancelRecording = () => {
-		handleClear();
-		setElapsedTime( 0 );
-	};
-
 	return (
 		<>
 			<Toaster position="top-center" reverseOrder={ true } />
@@ -637,11 +468,6 @@ const VoiceRecorder = ( { attributes, id } ) => {
 					showEmailGate={ showEmailGate }
 					setShowEmailGate={ setShowEmailGate }
 					handleEmailGateSubmit={ handleEmailGateSubmit }
-					videoPreviewURL={ videoUrlRef.current || '' }
-					setRecordingMode={ setRecordingMode }
-					recordingMode={ recordingMode }
-					setElapsedTime={ setElapsedTime }
-					setIsPaused={ setIsPaused }
 					turnstileContainerRef={ turnstileContainerRef }
 				/>
 			) : (
@@ -660,93 +486,8 @@ const VoiceRecorder = ( { attributes, id } ) => {
 					showEmailGate={ showEmailGate }
 					setShowEmailGate={ setShowEmailGate }
 					handleEmailGateSubmit={ handleEmailGateSubmit }
-					videoPreviewURL={ videoUrlRef.current || '' }
-					setRecordingMode={ setRecordingMode }
-					recordingMode={ recordingMode }
-					setElapsedTime={ setElapsedTime }
-					setIsPaused={ setIsPaused }
 					turnstileContainerRef={ turnstileContainerRef }
 				/>
-			) }
-
-			{ /* Screen Recording UI */ }
-			{ recordingMode === 'screen' && isRecording && (
-				<div
-					style={ {
-						position: 'fixed',
-						bottom: '20px',
-						left: '215px',
-						transform: 'translateX(-50%)',
-						backgroundColor: 'rgba(0, 0, 0, 0.8)',
-						color: 'white',
-						padding: '10px 20px',
-						borderRadius: '30px',
-						display: 'flex',
-						gap: '10px',
-						alignItems: 'center',
-						zIndex: 1000,
-					} }
-				>
-					<span style={ { marginRight: '10px' } }>
-						{ formatTime( elapsedTime ) }
-					</span>
-
-					{ ! isPaused ? (
-						<button
-							onClick={ pauseRecording }
-							style={ {
-								backgroundColor: '#FF9800',
-								border: 'none',
-								padding: '8px 16px',
-								borderRadius: '20px',
-								cursor: 'pointer',
-								color: 'white',
-							} }
-						>
-							Pause
-						</button>
-					) : (
-						<button
-							onClick={ resumeRecording }
-							style={ {
-								backgroundColor: '#4CAF50',
-								border: 'none',
-								padding: '8px 16px',
-								borderRadius: '20px',
-								cursor: 'pointer',
-								color: 'white',
-							} }
-						>
-							Resume
-						</button>
-					) }
-					<button
-						onClick={ () => stopRecording( 'screen' ) }
-						style={ {
-							backgroundColor: '#f44336',
-							border: 'none',
-							padding: '8px 16px',
-							borderRadius: '20px',
-							cursor: 'pointer',
-							color: 'white',
-						} }
-					>
-						Stop
-					</button>
-					<button
-						onClick={ cancelRecording }
-						style={ {
-							backgroundColor: '#9E9E9E',
-							border: 'none',
-							padding: '8px 16px',
-							borderRadius: '20px',
-							cursor: 'pointer',
-							color: 'white',
-						} }
-					>
-						Cancel
-					</button>
-				</div>
 			) }
 		</>
 	);

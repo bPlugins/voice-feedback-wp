@@ -5,24 +5,16 @@ import _get from 'lodash/get';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const Styles = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Floating Button',
 			value: 'floatingButton',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Record Buttons',
 			value: 'buttons',
 		},
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>

@@ -1,4 +1,6 @@
-const API_BASE = '/wp-json/bplvf/v1';
+// REST base comes from rest_url() so it works on sub-directory installs and plain permalinks.
+const getApiBase = () =>
+	( window.bplvfSettings?.restUrl || '/wp-json/bplvf/v1/' ).replace( /\/$/, '' );
 
 export async function apiFetch( url = '', method = 'GET', body = null ) {
 	const headers = {
@@ -12,7 +14,7 @@ export async function apiFetch( url = '', method = 'GET', body = null ) {
 		options.body = JSON.stringify( body );
 	}
 
-	const response = await fetch( `${ API_BASE }${ url }`, options );
+	const response = await fetch( `${ getApiBase() }${ url }`, options );
 
 	if ( ! response.ok ) {
 		const err = await response.json().catch( () => ( {} ) );

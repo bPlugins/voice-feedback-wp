@@ -179,18 +179,14 @@ export const welcomeInfo = ( adminUrl ) => {
 	changelogsLimit: 5,
 	changelogsReadMoreLabel: 'View More Changelogs',
 	proFeatures: [
-		__( 'Email Notifications', 'voice-feedback' ),
-		__( 'Customizable Email Templates', 'voice-feedback' ),
 		__( 'Screen Record Option', 'voice-feedback' ),
-		__( 'Global Drawer Position(Left, Right)', 'voice-feedback' ),
-		__( 'Buttons Typography', 'voice-feedback' ),
 	]
 	};
 };
 
 export const demoInfo = {
 	allInOneLabel: 'See All Demos',
-	allInOneLink: 'https://wpradioplayer.com/demo/all-radio-player/',
+	allInOneLink: 'https://bplugins.com/products/voice-feedback/',
 	demos: [
 		{
 			icon: '',

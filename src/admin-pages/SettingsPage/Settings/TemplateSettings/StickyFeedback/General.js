@@ -1,14 +1,12 @@
 import React from 'react';
 import _get from 'lodash/get'; 
 import Text from '../../../../Fields/Text/Text'; 
-import { voice1, voice2, voice3, voice4, } from '../../../../Utils/icons';
+import { voice1, voice2, voice3, voice4 } from '../../../../Utils/icons';
 import IconPicker from '../../../../Fields/IconPicker/IconPicker';
 import DynamicTab from '../../../../Fields/DynamicTab/DynamicTab';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const General = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Settings',
@@ -18,23 +16,11 @@ const General = ( { globalData, onDataUpdate } ) => {
 			label: 'Sticky Feedback Content',
 			value: 'stickyPopUpContent',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Audio Recording Settings',
 			value: 'audioSettings',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Screen Recording Settings',
-					value: 'screenSettings',
-			  }
-			: null,
-	].filter( Boolean );
+	];
 
 	const tabs = [
 		{

@@ -8,24 +8,16 @@ import Color from '../../../../Fields/Color/Color';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const Styles = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback, recordingTabs } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'Notification Banner',
 			value: 'notificationBanner',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Record Buttons',
 			value: 'buttons',
 		},
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>

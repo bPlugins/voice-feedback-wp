@@ -8,8 +8,6 @@ import Color from '../../../../Fields/Color/Color';
 import ScrollToCardLayout from '../../../../Components/Shared/ScrollToCardLayout';
 
 const Styles = ( { globalData, onDataUpdate } ) => {
-	const { voiceFeedback, recordingTabs } = globalData;
-
 	const settingsTabs = [
 		{
 			label: 'SlideIn Head',
@@ -19,17 +17,11 @@ const Styles = ( { globalData, onDataUpdate } ) => {
 			label: 'SlideIn Content',
 			value: 'drawerContent',
 		},
-		voiceFeedback.isScreenRecord
-			? {
-					label: 'Recording Tabs',
-					value: 'recordingTabs',
-			  }
-			: null,
 		{
 			label: 'Record Buttons',
 			value: 'buttons',
 		},
-	].filter( Boolean );
+	];
 
 	return (
 		<ScrollToCardLayout tabs={ settingsTabs }>
